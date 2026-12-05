@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174d2b">
+  <title>Silva's Maembe | Fresh & Sweet</title>
+  <style>
+    :root{--green:#174d2b;--green2:#236b3b;--lime:#d8f36a;--cream:#fffdf4;--ink:#183321;--muted:#68776b}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink)}
+    .topbar{height:72px;display:flex;align-items:center;justify-content:space-between;max-width:1160px;margin:auto;padding:0 26px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.6px}
+    .brand-mark{width:38px;height:38px;border-radius:13px;background:var(--lime);display:grid;place-items:center;font-size:22px}
+    .tag{font-size:12px;color:var(--green2);font-weight:800;background:#edf5dc;padding:9px 13px;border-radius:30px}
+    .hero{max-width:1160px;margin:18px auto 60px;padding:0 26px}
+    .hero-panel{min-height:520px;border-radius:34px;overflow:hidden;background:linear-gradient(110deg,rgba(14,54,29,.96),rgba(23,77,43,.86)),radial-gradient(circle at 80% 30%,#b4d94c,transparent 36%);position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;padding:60px 7%;color:white}
+    .hero-panel:after{content:"";position:absolute;width:390px;height:390px;border:1px solid rgba(255,255,255,.14);border-radius:50%;right:7%;top:10%;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025)}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--lime);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:11px}
+    h1{font-size:clamp(42px,6vw,70px);line-height:.99;letter-spacing:-3.5px;margin:20px 0}
+    h1 span{color:var(--lime)}
+    .intro{max-width:430px;color:#e1ecdf;line-height:1.75;font-size:16px}
+    .hero-actions{display:flex;align-items:center;gap:16px;margin-top:30px;flex-wrap:wrap}
+    .primary{border:0;border-radius:14px;padding:15px 22px;background:var(--lime);color:#193b22;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 9px 22px #0a291c55;transition:.2s}
+    .primary:hover{transform:translateY(-2px);filter:brightness(1.04)}
+    .small-note{font-size:12px;color:#d2e0d2}
+    .fruit-art{position:relative;z-index:1;display:grid;place-items:center;min-height:350px}
+    .fruit-circle{width:min(340px,75vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff9b4 0 4%,#f5d64b 5% 35%,#e6a923 66%,#b66c18 100%);box-shadow:inset -20px -25px 40px #8a4e1744,0 28px 65px #071c1266;display:grid;place-items:center;transform:rotate(-12deg);font-size:155px}
+    .leaf{position:absolute;width:105px;height:48px;background:linear-gradient(120deg,#9acb48,#276b35);border-radius:100% 0 100% 0;top:26px;right:20%;transform:rotate(-24deg);box-shadow:inset 0 -5px 8px #164a2c55}
+    .fruit-caption{position:absolute;bottom:12px;right:3%;background:white;color:var(--green);padding:13px 17px;border-radius:15px;font-weight:900;box-shadow:0 12px 35px #061b1455;transform:rotate(4deg)}
+    .content{max-width:900px;margin:-20px auto 70px;padding:0 22px;position:relative}
+    .order-card{background:white;border:1px solid #e8eddf;border-radius:26px;padding:clamp(22px,5vw,42px);box-shadow:0 22px 65px #244b2410}
+    .section-top{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:28px}
+    h2{font-size:30px;letter-spacing:-1.2px;margin:0 0 8px}
+    .sub{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+    .price-pill{background:#f0f7df;border-radius:14px;padding:12px 15px;text-align:center;white-space:nowrap}
+    .price-pill strong{display:block;color:var(--green);font-size:22px}
+    .price-pill span{font-size:10px;color:#66765f;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+    .field-label{display:block;font-size:13px;font-weight:850;margin:22px 0 9px}
+    .quantity-row{display:flex;gap:12px;align-items:center}
+    .quantity-row input{width:100%;min-width:0}
+    input{width:100%;border:1.5px solid #e1e8dc;border-radius:13px;padding:15px 16px;font:inherit;font-size:15px;color:var(--ink);background:#fcfdf9;outline:none;transition:.2s}
+    input:focus{border-color:#68a34e;box-shadow:0 0 0 4px #8fbd5920}
+    .total{margin-top:20px;padding:18px 20px;border-radius:16px;background:#f4f8eb;display:flex;justify-content:space-between;align-items:center}
+    .total span{font-size:13px;color:#61705e;font-weight:700}
+    .total strong{font-size:27px;color:var(--green);letter-spacing:-1px}
+    .order-button{width:100%;margin-top:20px;padding:17px;border:0;border-radius:14px;background:var(--green);color:white;font-weight:900;font-size:15px;cursor:pointer;transition:.2s}
+    .order-button:hover{background:var(--green2);transform:translateY(-1px)}
+    .fineprint{text-align:center;font-size:11px;color:#849083;margin:13px 0 0}
+    .success{display:none;margin-top:18px;padding:18px;border-radius:15px;background:#edf8e9;border:1px solid #cce5c3;color:#214d2a;line-height:1.6}
+    .success strong{display:block;margin-bottom:5px}
+    footer{text-align:center;padding:25px;color:#849083;font-size:12px}
+    @media(max-width:760px){.topbar{height:64px;padding:0 18px}.hero{padding:0 14px;margin-top:8px}.hero-panel{grid-template-columns:1fr;padding:42px 27px 22px;min-height:unset;border-radius:25px}.hero-copy{text-align:center}.intro{margin:auto}.hero-actions{justify-content:center}.fruit-art{min-height:250px}.fruit-circle{width:220px;font-size:110px}.leaf{right:22%;top:14px;width:75px;height:35px}.fruit-caption{right:8%;bottom:0;font-size:12px}.content{margin:25px auto 50px;padding:0 14px}.section-top{flex-direction:column}h1{letter-spacing:-2.5px}.tag{font-size:10px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">🥭</div> SILVA'S MAEMBE</div>
+    <div class="tag">FRESH • SWEET • DELICIOUS</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-panel">
+        <div class="hero-copy">
+          <div class="eyebrow">☀ Straight from Silva</div>
+          <h1>Good days<br>start with<br><span>maembe.</span></h1>
+          <p class="intro">Silva invites you to order his delicious maembe! Treat yourself to a taste of sweetness. Choose your quantity and place your order in seconds.</p>
+          <div class="hero-actions">
+            <button class="primary" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">ORDER YOUR MAEMBE →</button>
+            <span class="small-note">Only KSh 20 each</span>
+          </div>
+        </div>
+        <div class="fruit-art" aria-label="Illustration of a mango">
+          <div class="leaf"></div>
+          <div class="fruit-circle">🥭</div>
+          <div class="fruit-caption">A little sweetness in every bite!</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content" id="order">
+      <div class="order-card">
+        <div class="section-top">
+          <div>
+            <h2>Place your order</h2>
+            <p class="sub">How many maembe would you like today?</p>
+          </div>
+          <div class="price-pill"><strong>KSh 20</strong><span>Per maembe</span></div>
+        </div>
+
+        <form id="orderForm">
+          <label class="field-label" for="quantity">Number of maembe</label>
+          <div class="quantity-row">
+            <input id="quantity" type="number" min="1" step="1" value="1" required>
+          </div>
+          <div class="total">
+            <span>Your total price</span>
+            <strong id="total">KSh 20</strong>
+          </div>
+          <label class="field-label" for="customerName">Your name</label>
+          <input id="customerName" type="text" maxlength="60" placeholder="Enter your full name" required>
+          <button class="order-button" type="submit">Place my order →</button>
+          <p class="fineprint">Your order is sent securely to Silva.</p>
+        </form>
+        <div class="success" id="success" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Made with care by Silva's Maembe 🍃</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Replace these two values with your Supabase project details.
+    const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+    const supabaseConfigured =
+      !SUPABASE_URL.includes("YOUR_SUPABASE") &&
+      !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE") &&
+      window.supabase && typeof window.supabase.createClient === "function";
+    const db = supabaseConfigured
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    const pricePerMaembe = 20;
+    const quantityInput = document.getElementById('quantity');
+    const totalDisplay = document.getElementById('total');
+    const success = document.getElementById('success');
+    const customerNameInput = document.getElementById('customerName');
+    const CUSTOMER_NAME_KEY = 'silvas_maembe_customer_name';
+    customerNameInput.value = localStorage.getItem(CUSTOMER_NAME_KEY) || '';
+    customerNameInput.addEventListener('input', () => {
+      localStorage.setItem(CUSTOMER_NAME_KEY, customerNameInput.value.trim());
+    });
+
+    function updateTotal() {
+      const raw = quantityInput.value.trim();
+      const quantity = raw === "" ? 0 : Math.max(0, Math.floor(Number(raw) || 0));
+      totalDisplay.textContent = 'KSh ' + (quantity * pricePerMaembe).toLocaleString('en-KE');
+    }
+    quantityInput.addEventListener('input', () => {
+      success.style.display = 'none';
+      updateTotal();
+    });
+    quantityInput.addEventListener('change', updateTotal);
+
+    document.getElementById('orderForm').addEventListener('submit', async function(event) {
+      event.preventDefault();
+
+      const name = customerNameInput.value.trim();
+      const quantity = Number(quantityInput.value);
+      const button = this.querySelector('button[type="submit"]');
+
+      if (!name || name.length > 60 || !Number.isInteger(quantity) || quantity < 1 || quantity > 1000) {
+        success.textContent = 'Please enter your name and a whole-number quantity between 1 and 1,000.';
+        success.style.display = 'block';
+        return;
+      }
+
+      localStorage.setItem(CUSTOMER_NAME_KEY, name);
+      localStorage.setItem('silvas_maembe_order_quantity', String(quantity));
+      localStorage.setItem('silvas_maembe_order_total', String(quantity * pricePerMaembe));
+
+      button.disabled = true;
+      button.textContent = 'Preparing your delivery update...';
+      success.style.display = 'none';
+
+      if (db) {
+        const { error } = await db.from('orders').insert({
+          customer_name: name,
+          quantity: quantity
+        });
+
+        if (error) {
+          console.error('Order submission failed:', error);
+          button.disabled = false;
+          button.textContent = 'Place my order →';
+          success.textContent = 'Your order could not be saved. Please check your connection and try again.';
+          success.style.display = 'block';
+          return;
+        }
+        localStorage.setItem('silvas_maembe_order_saved', 'true');
+      } else {
+        // Local preview only: no database is connected, so this is not saved as a real order.
+        localStorage.setItem('silvas_maembe_order_saved', 'demo');
+      }
+
+      success.innerHTML = '<strong>Thank you, ' + escapeHtml(name) + '!</strong><br>' +
+        'Your total is <strong>KSh ' + (quantity * pricePerMaembe).toLocaleString('en-KE') +
+        '</strong>.<br>Taking you to your delivery update...';
+      success.style.display = 'block';
+      window.setTimeout(() => {
+        window.location.href = 'tracking.html';
+      }, 900);
+    });
+
+    function escapeHtml(value) {
+      return value.replace(/[&<>"']/g, char => ({
+        '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#039;'
+      })[char]);
+    }
+    updateTotal();
+  </script>
+</body>
+</html>
